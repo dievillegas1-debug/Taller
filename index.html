@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Taller de Mike - Sistema Completo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --glass-bg: rgba(255, 255, 255, 0.45); --glass-border: rgba(255, 255, 255, 0.8); --aero-dark-blue: #002d4a; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; color: var(--aero-dark-blue); padding: 2rem 1rem; min-height: 100vh; background: linear-gradient(135deg, #e0f7ff 0%, #a2e8e0 40%, #7ecdf4 100%); background-attachment: fixed; }
+        .glass-panel { background: var(--glass-bg); backdrop-filter: blur(12px); border: 1px solid var(--glass-border); border-radius: 20px; padding: 1.5rem; box-shadow: 0 10px 30px rgba(0, 80, 120, 0.15); margin-bottom: 1.5rem; }
+        .nav-btn { background: rgba(255, 255, 255, 0.5); border: 1px solid rgba(255,255,255,0.8); padding: 0.6rem 1.5rem; border-radius: 30px; cursor: pointer; font-weight: 600; margin: 0 0.2rem; }
+        .nav-btn.active { background: #8ddb8c; color: white; border: none; }
+        .view-section { display: none; }
+        .view-section.active { display: block; }
+        .catalog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+        .product-list { list-style: none; margin-top: 1rem; }
+        .product-list li { background: rgba(255,255,255,0.4); padding: 0.6rem; border-radius: 10px; margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center; }
+        .add-btn { background: #8ddb8c; border: none; color: white; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-weight: bold; }
+        .stats-container { display: flex; gap: 1rem; margin-bottom: 2rem; }
+        .stat-card { flex: 1; padding: 1rem; text-align: center; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.9rem; }
+        th, td { padding: 0.8rem; text-align: left; border-bottom: 1px solid rgba(0,0,0,0.1); }
+        .glossy-btn { background: linear-gradient(to bottom, #7dd6f6, #0da5db); color: white; border: none; padding: 0.7rem; border-radius: 25px; width: 100%; cursor: pointer; font-weight: 600; }
+        .form-control { width: 100%; padding: 8px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+
+    <nav style="text-align: center; margin-bottom: 2rem;">
+        <button class="nav-btn active" id="btn-cat">Catálogo</button>
+        <button class="nav-btn" id="btn-serv">Servicios</button>
+        <button class="nav-btn" id="btn-crm">CRM & Caja</button>
+    </nav>
+
+    <header style="text-align: center;"><h1>El Taller de Mike</h1></header>
+
+    <main>
+        <!-- CATÁLOGO PRODUCTOS -->
+        <div id="view-cat" class="view-section active">
+            <div class="catalog-grid">
+                <div class="glass-panel"><h2>🎸 Guitarras</h2>
+                    <ul class="product-list">
+                        <li><span>Eléctrica S-Style ($450)</span> <button class="add-btn" onclick="addToCart('Eléctrica S-Style', 450)">+</button></li>
+                        <li><span>Acústica Folk ($300)</span> <button class="add-btn" onclick="addToCart('Acústica Folk', 300)">+</button></li>
+                    </ul>
+                </div>
+                <div class="glass-panel"><h2>🔧 Accesorios</h2>
+                    <ul class="product-list">
+                        <li><span>Afinador Clip ($25)</span> <button class="add-btn" onclick="addToCart('Afinador Clip', 25)">+</button></li>
+                        <li><span>Cable Jack 3m ($30)</span> <button class="add-btn" onclick="addToCart('Cable Jack 3m', 30)">+</button></li>
+                        <li><span>Thali Reforzado ($40)</span> <button class="add-btn" onclick="addToCart('Thali Reforzado', 40)">+</button></li>
+                        <li><span>Set de Púas ($10)</span> <button class="add-btn" onclick="addToCart('Set de Púas', 10)">+</button></li>
+                    </ul>
+                </div>
+                <div class="glass-panel"><h2>🎙️ Grabación</h2>
+                    <ul class="product-list">
+                        <li><span>Filtro Anti-pop ($35)</span> <button class="add-btn" onclick="addToCart('Filtro Anti-pop', 35)">+</button></li>
+                        <li><span>Soporte Mic ($50)</span> <button class="add-btn" onclick="addToCart('Soporte Mic', 50)">+</button></li>
+                        <li><span>Cable XLR ($20)</span> <button class="add-btn" onclick="addToCart('Cable XLR', 20)">+</button></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SERVICIOS -->
+        <div id="view-serv" class="view-section">
+            <div class="catalog-grid">
+                <div class="glass-panel"><h2>🛠️ Reparación y Ajuste</h2>
+                    <ul class="product-list">
+                        <li><span>Ajuste de Puente ($80)</span> <button class="add-btn" onclick="addToCart('Ajuste de Puente', 80)">+</button></li>
+                        <li><span>Cambio de Cuerdas ($30)</span> <button class="add-btn" onclick="addToCart('Cambio de Cuerdas', 30)">+</button></li>
+                        <li><span>Reparación Electrónica ($120)</span> <button class="add-btn" onclick="addToCart('Reparación Electrónica', 120)">+</button></li>
+                        <li><span>Cambio de Jack ($45)</span> <button class="add-btn" onclick="addToCart('Cambio de Jack', 45)">+</button></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- CRM -->
+        <div id="view-crm" class="view-section">
+            <div class="stats-container">
+                <div class="glass-panel stat-card"><h3>Ingresos</h3><p id="total-revenue">$0.00</p></div>
+                <div class="glass-panel stat-card"><h3>Pipeline</h3><p id="pipeline-value">$0.00</p></div>
+            </div>
+            <div style="display: grid; grid-template-columns: 320px 1fr; gap: 2rem;">
+                <div class="glass-panel">
+                    <h3>Registro de Venta</h3>
+                    <div id="cartList" style="margin: 10px 0; font-size: 0.9rem;"><em>Carrito vacío</em></div>
+                    <form id="orderForm">
+                        <input type="text" id="clientName" class="form-control" placeholder="Nombre del Cliente" required>
+                        <label style="display:block; margin-bottom:10px;"><input type="checkbox" id="isLoyal"> Cliente Frecuente</label>
+                        
+                        <label>Temperatura:</label>
+                        <select id="tempSelect" class="form-control">
+                            <option value="Frío">Frío ❄️</option>
+                            <option value="Tibio">Tibio 🌡️</option>
+                            <option value="Caliente">Caliente 🔥</option>
+                        </select>
+
+                        <label>Etapa:</label>
+                        <select id="stageSelect" class="form-control"></select>
+                        
+                        <button type="submit" class="glossy-btn">Finalizar Venta</button>
+                    </form>
+                </div>
+                <div class="glass-panel">
+                    <h3>Historial de Ventas</h3>
+                    <table>
+                        <thead><tr><th>Cliente</th><th>Items</th><th>Temp</th><th>Estado</th><th>Total</th></tr></thead>
+                        <tbody id="ordersTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let orders = []; let currentCart = [];
+        const STAGES = ['Prospecto', 'En Taller', 'Listo', 'Garantía', 'Pedidos Pendientes', 'Entregado'];
+
+        window.addToCart = (prod, price) => {
+            if(currentCart.length >= 5) return alert("⚠️ Límite de 5 ítems alcanzado");
+            currentCart.push({prod, price});
+            renderCart();
+        };
+
+        function renderCart() {
+            document.getElementById('cartList').innerHTML = currentCart.map(i => `<div>• ${i.prod} ($${i.price})</div>`).join('');
+        }
+
+        document.getElementById('orderForm').onsubmit = (e) => {
+            e.preventDefault();
+            if(currentCart.length === 0) return alert("El carrito está vacío");
+            
+            orders.push({
+                client: document.getElementById('clientName').value,
+                loyal: document.getElementById('isLoyal').checked,
+                temp: document.getElementById('tempSelect').value,
+                items: currentCart.map(i => i.prod).join(', '),
+                total: currentCart.reduce((a,b) => a + b.price, 0),
+                stage: document.getElementById('stageSelect').value
+            });
+            currentCart = [];
+            renderCart();
+            document.getElementById('orderForm').reset();
+            updateDashboard();
+        };
+
+        window.updateStage = (idx, val) => {
+            orders[idx].stage = val;
+            updateDashboard();
+        };
+
+        function updateDashboard() {
+            let rev = 0, pipe = 0;
+            const tbody = document.getElementById('ordersTable');
+            tbody.innerHTML = orders.map((o, i) => {
+                if(o.stage === 'Entregado') rev += o.total; else pipe += o.total;
+                return `<tr>
+                    <td>${o.client} ${o.loyal ? '⭐' : ''}</td>
+                    <td>${o.items}</td>
+                    <td>${o.temp}</td>
+                    <td><select onchange="updateStage(${i}, this.value)">
+                        ${STAGES.map(s => `<option ${o.stage===s?'selected':''}>${s}</option>`).join('')}
+                    </select></td>
+                    <td>$${o.total}</td>
+                </tr>`;
+            }).join('');
+            document.getElementById('total-revenue').innerText = `$${rev}`;
+            document.getElementById('pipeline-value').innerText = `$${pipe}`;
+        }
+
+        // Navegación
+        document.getElementById('btn-cat').onclick = () => show('view-cat', 'btn-cat');
+        document.getElementById('btn-serv').onclick = () => show('view-serv', 'btn-serv');
+        document.getElementById('btn-crm').onclick = () => show('view-crm', 'btn-crm');
+        function show(v, b) {
+            document.querySelectorAll('.view-section').forEach(s => s.style.display = 'none');
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(v).style.display = 'block';
+            document.getElementById(b).classList.add('active');
+        }
+
+        // Inicializar
+        const sSelect = document.getElementById('stageSelect');
+        STAGES.forEach(s => sSelect.innerHTML += `<option>${s}</option>`);
+    </script>
+</body>
+</html>
