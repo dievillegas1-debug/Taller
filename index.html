@@ -1,191 +1,196 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>El Taller de Mike - Sistema Completo</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root { --glass-bg: rgba(255, 255, 255, 0.45); --glass-border: rgba(255, 255, 255, 0.8); --aero-dark-blue: #002d4a; }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Inter', sans-serif; color: var(--aero-dark-blue); padding: 2rem 1rem; min-height: 100vh; background: linear-gradient(135deg, #e0f7ff 0%, #a2e8e0 40%, #7ecdf4 100%); background-attachment: fixed; }
-        .glass-panel { background: var(--glass-bg); backdrop-filter: blur(12px); border: 1px solid var(--glass-border); border-radius: 20px; padding: 1.5rem; box-shadow: 0 10px 30px rgba(0, 80, 120, 0.15); margin-bottom: 1.5rem; }
-        .nav-btn { background: rgba(255, 255, 255, 0.5); border: 1px solid rgba(255,255,255,0.8); padding: 0.6rem 1.5rem; border-radius: 30px; cursor: pointer; font-weight: 600; margin: 0 0.2rem; }
-        .nav-btn.active { background: #8ddb8c; color: white; border: none; }
-        .view-section { display: none; }
-        .view-section.active { display: block; }
-        .catalog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
-        .product-list { list-style: none; margin-top: 1rem; }
-        .product-list li { background: rgba(255,255,255,0.4); padding: 0.6rem; border-radius: 10px; margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center; }
-        .add-btn { background: #8ddb8c; border: none; color: white; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-weight: bold; }
-        .stats-container { display: flex; gap: 1rem; margin-bottom: 2rem; }
-        .stat-card { flex: 1; padding: 1rem; text-align: center; }
-        table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.9rem; }
-        th, td { padding: 0.8rem; text-align: left; border-bottom: 1px solid rgba(0,0,0,0.1); }
-        .glossy-btn { background: linear-gradient(to bottom, #7dd6f6, #0da5db); color: white; border: none; padding: 0.7rem; border-radius: 25px; width: 100%; cursor: pointer; font-weight: 600; }
-        .form-control { width: 100%; padding: 8px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #ccc; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BankFree</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif}
+body{background:#f3f4f6;display:flex;justify-content:center}
+.app{width:100%;max-width:430px;min-height:100vh;background:#f8f9fc;padding-bottom:95px}
+header{background:#1e1b4b;color:white;padding:20px 18px 70px;border-radius:0 0 28px 28px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo-box{display:flex;align-items:center;gap:10px}
+.logo-box img{width:42px;height:42px;object-fit:contain;background:white;border-radius:10px;padding:3px}
+.logo{font-size:26px;font-weight:800}.logo span{color:#a78bfa}
+.bell{width:38px;height:38px;background:#2e2a6b;border-radius:50%;display:grid;place-items:center}
+.hola{margin-top:18px;color:#c7d2fe}.nombre{font-size:22px;font-weight:700}
+.balance-card{background:white;margin:-45px 16px 0;padding:18px;border-radius:20px;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.balance{font-size:32px;font-weight:800;margin:6px 0}
+.btns{display:flex;gap:10px;margin-top:12px}
+.btns button{flex:1;padding:12px;border:none;border-radius:12px;font-weight:700;cursor:pointer}
+.enviar{background:#ede9fe;color:#5b21b6}.agregar{background:#1e1b4b;color:white}
+.section{padding:18px 16px 0}.section h3{margin-bottom:12px}
+.tarjeta{background:linear-gradient(135deg,#312e81,#7c3aed);color:white;padding:18px;border-radius:18px}
+.tarjeta .num{letter-spacing:2px;margin:14px 0}
+.add-card{width:100%;margin-top:12px;padding:14px;border:2px dashed #c4b5fd;background:white;color:#5b21b6;border-radius:14px;font-weight:700}
+.mov{background:white;padding:14px;border-radius:14px;margin-bottom:10px;display:flex;justify-content:space-between}
+.empty{text-align:center;color:#888;padding:22px;background:white;border-radius:16px}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:white;border-top:1px solid #eee;display:flex;justify-content:space-around;padding:10px 5px 16px;z-index:9999}
+.bottom-nav button{background:none;border:none;font-size:11px;color:#888}
+.bottom-nav button.activo{color:#5b21b6;font-weight:800}
+.bottom-nav span{display:block;font-size:20px}
+.humi{position:fixed;bottom:170px;right:16px;width:62px;height:62px;background:white;border-radius:50%;display:grid;place-items:center;z-index:9998;cursor:pointer;border:3px solid #7c3aed;box-shadow:0 8px 20px rgba(0,0,0,.25);overflow:hidden}
+.humi img{width:100%;height:100%;object-fit:contain;padding:4px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;z-index:10001;padding:16px}
+.modal.open{display:grid}
+.box{background:white;width:100%;max-width:380px;border-radius:20px;padding:16px;text-align:center}
+.box button{padding:12px 18px;border:none;border-radius:12px;background:#1e1b4b;color:white;font-weight:700;width:100%;margin-top:8px}
+#gameCanvas{width:100%;height:220px;background:linear-gradient(#e0e7ff,#f5f3ff);border-radius:14px;display:block;touch-action:manipulation}
+.chat-btn{position:fixed;bottom:92px;right:16px;width:62px;height:62px;background:#111827;border-radius:50%;display:grid;place-items:center;z-index:9997;cursor:pointer;border:3px solid white;overflow:hidden}
+.chat-btn img{width:100%;height:100%;object-fit:contain;background:white;padding:4px}
+.chat-box{position:fixed;bottom:165px;right:16px;width:300px;max-width:calc(100vw - 32px);background:white;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:10000;display:none;overflow:hidden}
+.chat-box.open{display:block}
+.chat-head{background:#1e1b4b;color:white;padding:12px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.chat-head img{width:28px;height:28px;background:white;border-radius:50%;padding:2px;object-fit:contain}
+.chat-body{height:220px;overflow:auto;padding:12px;background:#f9fafb}
+.msg{background:#ede9fe;padding:8px 10px;border-radius:12px;margin-bottom:8px;font-size:14px;max-width:85%}
+.msg.user{background:#1e1b4b;color:white;margin-left:auto}
+.chat-input{display:flex;border-top:1px solid #eee}
+.chat-input input{flex:1;border:none;padding:12px;outline:none}
+.chat-input button{background:#7c3aed;color:white;border:none;padding:0 16px;font-weight:700}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#111827;color:white;padding:10px 16px;border-radius:20px;display:none;z-index:10002}
+</style>
 </head>
 <body>
+<div class="toast" id="toast">Listo</div>
+<div class="app">
+  <header>
+    <div class="top">
+      <div class="logo-box">
+        <img src="https://i.ibb.co/4wVKJkSC/947b8a72-8dfb-495a-b9b1-0fcbcd9d118e.jpg">
+        <div class="logo">Bank<span>Free</span></div>
+      </div>
+      <div class="bell">🔔</div>
+    </div>
+    <div class="hola">Hola de nuevo</div><div class="nombre">coli 👋</div>
+  </header>
 
-    <nav style="text-align: center; margin-bottom: 2rem;">
-        <button class="nav-btn active" id="btn-cat">Catálogo</button>
-        <button class="nav-btn" id="btn-serv">Servicios</button>
-        <button class="nav-btn" id="btn-crm">CRM & Caja</button>
-    </nav>
+  <div class="balance-card">
+    <small>Saldo total</small>
+    <div class="balance" id="saldo">MX$ 0</div>
+    <div style="color:#888;font-size:13px">Ingresos: <b id="ingresos" style="color:green">MX$ 0</b> &nbsp; Gastos: <b id="gastos" style="color:red">MX$ 0</b></div>
+    <div class="btns">
+      <button class="enviar" onclick="mover('Enviar dinero', -500)">↗ Enviar</button>
+      <button class="agregar" onclick="mover('Ingreso - Pago Level Up', 17500)">+ Agregar dinero</button>
+    </div>
+  </div>
 
-    <header style="text-align: center;"><h1>El Taller de Mike</h1></header>
+  <div class="section">
+    <h3>Mis tarjetas</h3>
+    <div class="tarjeta"><div :f
+    <button class="add-card" onclick="agregarTarjeta()">+ Agregar tarjeta</button>
+    <div id="listaTarjetas"></div>
+  </div>
 
-    <main>
-        <!-- CATÁLOGO PRODUCTOS -->
-        <div id="view-cat" class="view-section active">
-            <div class="catalog-grid">
-                <div class="glass-panel"><h2>🎸 Guitarras</h2>
-                    <ul class="product-list">
-                        <li><span>Eléctrica S-Style ($450)</span> <button class="add-btn" onclick="addToCart('Eléctrica S-Style', 450)">+</button></li>
-                        <li><span>Acústica Folk ($300)</span> <button class="add-btn" onclick="addToCart('Acústica Folk', 300)">+</button></li>
-                    </ul>
-                </div>
-                <div class="glass-panel"><h2>🔧 Accesorios</h2>
-                    <ul class="product-list">
-                        <li><span>Afinador Clip ($25)</span> <button class="add-btn" onclick="addToCart('Afinador Clip', 25)">+</button></li>
-                        <li><span>Cable Jack 3m ($30)</span> <button class="add-btn" onclick="addToCart('Cable Jack 3m', 30)">+</button></li>
-                        <li><span>Thali Reforzado ($40)</span> <button class="add-btn" onclick="addToCart('Thali Reforzado', 40)">+</button></li>
-                        <li><span>Set de Púas ($10)</span> <button class="add-btn" onclick="addToCart('Set de Púas', 10)">+</button></li>
-                    </ul>
-                </div>
-                <div class="glass-panel"><h2>🎙️ Grabación</h2>
-                    <ul class="product-list">
-                        <li><span>Filtro Anti-pop ($35)</span> <button class="add-btn" onclick="addToCart('Filtro Anti-pop', 35)">+</button></li>
-                        <li><span>Soporte Mic ($50)</span> <button class="add-btn" onclick="addToCart('Soporte Mic', 50)">+</button></li>
-                        <li><span>Cable XLR ($20)</span> <button class="add-btn" onclick="addToCart('Cable XLR', 20)">+</button></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
+  <div class="section">
+    <h3>Movimientos</h3>
+    <div id="listaMovimientos"><div class="empty">Todavia no hay movimientos<br><small>Agrega dinero para comenzar</small></div></div>
+  </div>
+</div>
 
-        <!-- SERVICIOS -->
-        <div id="view-serv" class="view-section">
-            <div class="catalog-grid">
-                <div class="glass-panel"><h2>🛠️ Reparación y Ajuste</h2>
-                    <ul class="product-list">
-                        <li><span>Ajuste de Puente ($80)</span> <button class="add-btn" onclick="addToCart('Ajuste de Puente', 80)">+</button></li>
-                        <li><span>Cambio de Cuerdas ($30)</span> <button class="add-btn" onclick="addToCart('Cambio de Cuerdas', 30)">+</button></li>
-                        <li><span>Reparación Electrónica ($120)</span> <button class="add-btn" onclick="addToCart('Reparación Electrónica', 120)">+</button></li>
-                        <li><span>Cambio de Jack ($45)</span> <button class="add-btn" onclick="addToCart('Cambio de Jack', 45)">+</button></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
+<div class="humi" onclick="abrirJuego()"><img src="https://i.ibb.co/4wVKJkSC/947b8a72-8dfb-495a-b9b1-0fcbcd9d118e.jpg"></div>
 
-        <!-- CRM -->
-        <div id="view-crm" class="view-section">
-            <div class="stats-container">
-                <div class="glass-panel stat-card"><h3>Ingresos</h3><p id="total-revenue">$0.00</p></div>
-                <div class="glass-panel stat-card"><h3>Pipeline</h3><p id="pipeline-value">$0.00</p></div>
-            </div>
-            <div style="display: grid; grid-template-columns: 320px 1fr; gap: 2rem;">
-                <div class="glass-panel">
-                    <h3>Registro de Venta</h3>
-                    <div id="cartList" style="margin: 10px 0; font-size: 0.9rem;"><em>Carrito vacío</em></div>
-                    <form id="orderForm">
-                        <input type="text" id="clientName" class="form-control" placeholder="Nombre del Cliente" required>
-                        <label style="display:block; margin-bottom:10px;"><input type="checkbox" id="isLoyal"> Cliente Frecuente</label>
-                        
-                        <label>Temperatura:</label>
-                        <select id="tempSelect" class="form-control">
-                            <option value="Frío">Frío ❄️</option>
-                            <option value="Tibio">Tibio 🌡️</option>
-                            <option value="Caliente">Caliente 🔥</option>
-                        </select>
+<div class="modal" id="modalJuego">
+  <div class="box">
+    <h3>Colibrí Runner 🕊️</h3>
+    <p style="font-size:13px;color:#666">Pica en el juego o dale ESPACIO para volar. Esquiva las flores 🌸</p>
+    <canvas id="gameCanvas" width="340" height="220"></canvas>
+    <p id="puntos" style="margin-top:8px;font-weight:700">Puntos: 0</p>
+    <button onclick="iniciarJuego()">▶ Iniciar / Reiniciar</button>
+    <button onclick="cerrarJuego()" style="background:#eee;color:#333">Cerrar</button>
+  </div>
+</div>
 
-                        <label>Etapa:</label>
-                        <select id="stageSelect" class="form-control"></select>
-                        
-                        <button type="submit" class="glossy-btn">Finalizar Venta</button>
-                    </form>
-                </div>
-                <div class="glass-panel">
-                    <h3>Historial de Ventas</h3>
-                    <table>
-                        <thead><tr><th>Cliente</th><th>Items</th><th>Temp</th><th>Estado</th><th>Total</th></tr></thead>
-                        <tbody id="ordersTable"></tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </main>
+<div class="chat-btn" onclick="toggleChat()"><img src="https://i.ibb.co/4wVKJkSC/947b8a72-8dfb-495a-b9b1-0fcbcd9d118e.jpg"></div>
+<div class="chat-box" id="chatBox">
+  <div class="chat-head"><span style="display:flex;align-items:center;gap:8px"><img src="https://i.ibb.co/4wVKJkSC/947b8a72-8dfb-495a-b9b1-0fcbcd9d118e.jpg"> Colibrí Asistente</span><span onclick="toggleChat()" style="cursor:pointer">✕</span></div>
+  <div class="chat-body" id="chatBody"><div class="msg">¡Hola Isai! Soy tu Colibrí 🤖 ¿En qué te ayudo?</div></div>
+  <div class="chat-input">
+    <input id="chatInput" placeholder="Escribe..." onkeydown="if(event.key==='Enter') enviarChat()">
+    <button onclick="enviarChat()">➤</button>
+  </div>
+</div>
 
-    <script>
-        let orders = []; let currentCart = [];
-        const STAGES = ['Prospecto', 'En Taller', 'Listo', 'Garantía', 'Pedidos Pendientes', 'Entregado'];
+<nav class="bottom-nav">
+  <button class="activo"><span>⌂</span>Inicio</button>
+  <button onclick="window.scrollTo({top:300,behavior:'smooth'})"><span>▭</span>Tarjetas</button>
+  <button onclick="window.scrollTo({top:650,behavior:'smooth'})"><span>⇅</span>Movimientos</button>
+  <button><span>◉</span>Perfil</button>
+</nav>
 
-        window.addToCart = (prod, price) => {
-            if(currentCart.length >= 5) return alert("⚠️ Límite de 5 ítems alcanzado");
-            currentCart.push({prod, price});
-            renderCart();
-        };
+<script>
+let saldo=0, ing=0, gas=0, movs=[];
+function fmt(n){return 'MX$ '+n.toLocaleString('es-MX')}
+function actualizar(){
+  document.getElementById('saldo').innerText=fmt(saldo);
+  document.getElementById('ingresos').innerText=fmt(ing);
+  document.getElementById('gastos').innerText=fmt(gas);
+  const l=document.getElementById('listaMovimientos');
+  if(movs.length===0){l.innerHTML='<div class="empty">Todavia no hay movimientos<br><small>Agrega dinero para comenzar</small></div>';return}
+  l.innerHTML=movs.map(m=>`<div class="mov"><div><b>${m.nombre}</b><br><small style="color:#888">${m.fecha}</small></div><b style="color:${m.valor>0?'green':'red'}">${m.valor>0?'+':'-'} ${fmt(Math.abs(m.valor))}</b></div>`).join('');
+}
+function mover(n,v){saldo+=v; if(v>0)ing+=v; else gas+=Math.abs(v); movs.unshift({nombre:n,valor:v,fecha:'Hoy'}); actualizar(); mostrarToast(n+' listo')}
+function agregarTarjeta(){const d=document.createElement('div');d.className='tarjeta';d.style.marginTop='12px';d.innerHTML=`<div style="display:flex;justify-content:space-between"><b>BankFree</b><span>DEBITO</span></div><div class="num">•••• ${Math.floor(1000+Math.random()*9000)}</div><div style="display:flex;justify-content:space-between"><span>ISAI</span><span>12/29</span></div>`;document.getElementById('listaTarjetas').appendChild(d);mostrarToast('Tarjeta agregada')}
+function mostrarToast(t){const e=document.getElementById('toast');e.innerText=t;e.style.display='block';setTimeout(()=>e.style.display='none',2000)}
+function toggleChat(){document.getElementById('chatBox').classList.toggle('open')}
+function enviarChat(){
+  const inp=document.getElementById('chatInput'), body=document.getElementById('chatBody');
+  if(!inp.value.trim())return;
+  body.innerHTML+=`<div class="msg user">${inp.value}</div>`;
+  let q=inp.value.toLowerCase(), r='Tu saldo actual es '+fmt(saldo);
+  if(q.includes('tarjeta')) r='Tienes tu tarjeta BankFree •••• 4242.';
+  if(q.includes('movimiento')) r=movs.length? 'Tienes '+movs.length+' movimientos.' : 'Todavía no tienes movimientos.';
+  if(q.includes('hola')) r='¡Hola Isai! 👋';
+  inp.value='';
+  setTimeout(()=>{body.innerHTML+=`<div class="msg">${r}</div>`; body.scrollTop=body.scrollHeight;},500);
+  body.scrollTop=body.scrollHeight;
+}
 
-        function renderCart() {
-            document.getElementById('cartList').innerHTML = currentCart.map(i => `<div>• ${i.prod} ($${i.price})</div>`).join('');
-        }
-
-        document.getElementById('orderForm').onsubmit = (e) => {
-            e.preventDefault();
-            if(currentCart.length === 0) return alert("El carrito está vacío");
-            
-            orders.push({
-                client: document.getElementById('clientName').value,
-                loyal: document.getElementById('isLoyal').checked,
-                temp: document.getElementById('tempSelect').value,
-                items: currentCart.map(i => i.prod).join(', '),
-                total: currentCart.reduce((a,b) => a + b.price, 0),
-                stage: document.getElementById('stageSelect').value
-            });
-            currentCart = [];
-            renderCart();
-            document.getElementById('orderForm').reset();
-            updateDashboard();
-        };
-
-        window.updateStage = (idx, val) => {
-            orders[idx].stage = val;
-            updateDashboard();
-        };
-
-        function updateDashboard() {
-            let rev = 0, pipe = 0;
-            const tbody = document.getElementById('ordersTable');
-            tbody.innerHTML = orders.map((o, i) => {
-                if(o.stage === 'Entregado') rev += o.total; else pipe += o.total;
-                return `<tr>
-                    <td>${o.client} ${o.loyal ? '⭐' : ''}</td>
-                    <td>${o.items}</td>
-                    <td>${o.temp}</td>
-                    <td><select onchange="updateStage(${i}, this.value)">
-                        ${STAGES.map(s => `<option ${o.stage===s?'selected':''}>${s}</option>`).join('')}
-                    </select></td>
-                    <td>$${o.total}</td>
-                </tr>`;
-            }).join('');
-            document.getElementById('total-revenue').innerText = `$${rev}`;
-            document.getElementById('pipeline-value').innerText = `$${pipe}`;
-        }
-
-        // Navegación
-        document.getElementById('btn-cat').onclick = () => show('view-cat', 'btn-cat');
-        document.getElementById('btn-serv').onclick = () => show('view-serv', 'btn-serv');
-        document.getElementById('btn-crm').onclick = () => show('view-crm', 'btn-crm');
-        function show(v, b) {
-            document.querySelectorAll('.view-section').forEach(s => s.style.display = 'none');
-            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
-            document.getElementById(v).style.display = 'block';
-            document.getElementById(b).classList.add('active');
-        }
-
-        // Inicializar
-        const sSelect = document.getElementById('stageSelect');
-        STAGES.forEach(s => sSelect.innerHTML += `<option>${s}</option>`);
-    </script>
+/* JUEGO COLIBRÍ RUNNER */
+const canvas=document.getElementById('gameCanvas'), ctx=canvas.getContext('2d');
+const logo=new Image(); logo.src='https://i.ibb.co/4wVKJkSC/947b8a72-8dfb-495a-b9b1-0fcbcd9d118e.jpg';
+let jugando=false, puntos=0, frame=0;
+let pajaro={x:50,y:100,vy:0,w:44,h:44};
+let obstaculos=[];
+function abrirJuego(){document.getElementById('modalJuego').classList.add('open'); dibujarBase();}
+function cerrarJuego(){document.getElementById('modalJuego').classList.remove('open'); jugando=false;}
+function dibujarBase(){ctx.clearRect(0,0,340,220); ctx.fillStyle='#fff'; ctx.font='16px Arial'; ctx.fillText('Pica Iniciar para jugar',90,110); if(logo.complete) ctx.drawImage(logo,50,90,44,44);}
+function iniciarJuego(){puntos=0; frame=0; pajaro.y=100; pajaro.vy=0; obstaculos=[]; jugando=true; document.getElementById('puntos').innerText='Puntos: 0'; loop();}
+function saltar(){if(jugando) pajaro.vy=-10;}
+canvas.addEventListener('click',saltar);
+document.addEventListener('keydown',e=>{if(e.code==='Space' && document.getElementById('modalJuego').classList.contains('open')){e.preventDefault(); saltar();}});
+function loop(){
+  if(!jugando) return;
+  frame++;
+  ctx.clearRect(0,0,340,220);
+  // suelo
+  ctx.fillStyle='#ddd6fe'; ctx.fillRect(0,200,340,20);
+  // colibrí con gravedad
+  pajaro.vy+=0.5; pajaro.y+=pajaro.vy;
+  if(pajaro.y>180){pajaro.y=180; pajaro.vy=0;}
+  if(pajaro.y<0){pajaro.y=0; pajaro.vy=0;}
+  if(logo.complete) ctx.drawImage(logo,pajaro.x,pajaro.y,44,44);
+  // crear obstáculos
+  if(frame%90===0) obstaculos.push({x:340,y:160,w:28,h:40});
+  // mover obstáculos
+  obstaculos.forEach(o=>{
+    o.x-=4;
+    ctx.font='30px Arial'; ctx.fillText('🌸',o.x,o.y+30);
+    // colisión
+    if(pajaro.x < o.x+o.w && pajaro.x+40 > o.x && pajaro.y < o.y+o.h && pajaro.y+40 > o.y){
+      jugando=false;
+      ctx.fillStyle='red'; ctx.font='bold 20px Arial'; ctx.fillText('¡Game Over!',110,100);
+      if(puntos>=3) mover('Premio Colibrí Runner', puntos*10);
+      return;
+    }
+  });
+  obstaculos=obstaculos.filter(o=>o.x>-40);
+  // puntos
+  if(frame%60===0){puntos++; document.getElementById('puntos').innerText='Puntos: '+puntos;}
+  requestAnimationFrame(loop);
+}
+actualizar();
+</script>
 </body>
 </html>
