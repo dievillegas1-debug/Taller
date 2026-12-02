@@ -21,9 +21,17 @@ header{background:#1e1b4b;color:white;padding:20px 18px 70px;border-radius:0 0 2
 .btns button{flex:1;padding:12px;border:none;border-radius:12px;font-weight:700;cursor:pointer}
 .enviar{background:#ede9fe;color:#5b21b6}.agregar{background:#1e1b4b;color:white}
 .section{padding:18px 16px 0}.section h3{margin-bottom:12px}
-.tarjeta{background:linear-gradient(135deg,#312e81,#7c3aed);color:white;padding:18px;border-radius:18px}
+.tarjeta{color:white;padding:18px;border-radius:18px;margin-top:12px;position:relative}
 .tarjeta .num{letter-spacing:2px;margin:14px 0}
-.add-card{width:100%;margin-top:12px;padding:14px;border:2px dashed #c4b5fd;background:white;color:#5b21b6;border-radius:14px;font-weight:700}
+.tarjeta .gear{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.25);border:none;color:white;width:32px;height:32px;border-radius:50%;cursor:pointer}
+.panel{background:rgba(255,255,255,.18);padding:10px;border-radius:12px;margin-top:10px;display:none}
+.panel.open{display:block}
+.panel select,.panel input{width:100%;padding:8px;border:none;border-radius:8px;margin:4px 0 8px}
+.panel button{background:white;color:#312e81;border:none;padding:8px;width:100%;border-radius:8px;font-weight:700;cursor:pointer}
+.add-card{width:100%;margin-top:12px;padding:14px;border:2px dashed #c4b5fd;background:white;color:#5b21b6;border-radius:14px;font-weight:700;cursor:pointer}
+.form-card{background:white;padding:16px;border-radius:16px;margin-top:12px;display:none}
+.form-card input,.form-card select{width:100%;padding:11px;margin-bottom:8px;border:1px solid #ddd;border-radius:10px}
+.form-card button{width:100%;padding:12px;border:none;border-radius:12px;font-weight:700;cursor:pointer}
 .mov{background:white;padding:14px;border-radius:14px;margin-bottom:10px;display:flex;justify-content:space-between}
 .empty{text-align:center;color:#888;padding:22px;background:white;border-radius:16px}
 .bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:white;border-top:1px solid #eee;display:flex;justify-content:space-around;padding:10px 5px 16px;z-index:9999}
@@ -35,6 +43,7 @@ header{background:#1e1b4b;color:white;padding:20px 18px 70px;border-radius:0 0 2
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;z-index:10001;padding:16px}
 .modal.open{display:grid}
 .box{background:white;width:100%;max-width:380px;border-radius:20px;padding:16px;text-align:center}
+.box input{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin-bottom:8px}
 .box button{padding:12px 18px;border:none;border-radius:12px;background:#1e1b4b;color:white;font-weight:700;width:100%;margin-top:8px}
 #gameCanvas{width:100%;height:220px;background:linear-gradient(#e0e7ff,#f5f3ff);border-radius:14px;display:block;touch-action:manipulation}
 .chat-btn{position:fixed;bottom:92px;right:16px;width:62px;height:62px;background:#111827;border-radius:50%;display:grid;place-items:center;z-index:9997;cursor:pointer;border:3px solid white;overflow:hidden}
@@ -46,13 +55,39 @@ header{background:#1e1b4b;color:white;padding:20px 18px 70px;border-radius:0 0 2
 .chat-body{height:220px;overflow:auto;padding:12px;background:#f9fafb}
 .msg{background:#ede9fe;padding:8px 10px;border-radius:12px;margin-bottom:8px;font-size:14px;max-width:85%}
 .msg.user{background:#1e1b4b;color:white;margin-left:auto}
+.quick{display:flex;gap:6px;flex-wrap:wrap;padding:8px;background:#f9fafb}
+.quick button{border:1px solid #ddd6fe;background:white;color:#5b21b6;padding:6px 10px;border-radius:20px;font-size:12px;cursor:pointer}
 .chat-input{display:flex;border-top:1px solid #eee}
 .chat-input input{flex:1;border:none;padding:12px;outline:none}
 .chat-input button{background:#7c3aed;color:white;border:none;padding:0 16px;font-weight:700}
 .toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#111827;color:white;padding:10px 16px;border-radius:20px;display:none;z-index:10002}
+
+/* BOTÓN ACCESIBILIDAD */
+.btn-accesible{position:fixed;top:14px;right:14px;z-index:10003;background:#f59e0b;color:#111827;border:3px solid white;padding:10px 14px;border-radius:30px;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+
+/* MODO ACCESIBLE ACTIVADO */
+body.accesible{font-size:20px}
+body.accesible .app{background:#ffffff}
+body.accesible .logo{font-size:34px}
+body.accesible .nombre{font-size:30px}
+body.accesible .balance{font-size:44px}
+body.accesible .section h3{font-size:26px}
+body.accesible .mov, body.accesible .empty, body.accesible .tarjeta{font-size:20px}
+body.accesible .btns button, body.accesible .add-card, body.accesible .form-card button{font-size:20px;padding:16px}
+body.accesible .form-card input, body.accesible .form-card select, body.accesible .box input{font-size:20px;padding:14px}
+body.accesible .msg{font-size:20px;max-width:92%}
+body.accesible .quick button{font-size:16px;padding:10px 14px}
+body.accesible .chat-input input{font-size:20px}
+body.accesible .bottom-nav button{font-size:16px}
+body.accesible .bottom-nav span{font-size:28px}
+body.accesible .tarjeta .num{font-size:22px}
+body.accesible header{background:#000000}
+body.accesible .balance-card, body.accesible .mov, body.accesible .form-card{border:2px solid #111827}
+body.accesible .btn-accesible{background:#111827;color:#fde68a}
 </style>
 </head>
 <body>
+<button class="btn-accesible" onclick="toggleAccesible()">👁️ Accesible</button>
 <div class="toast" id="toast">Listo</div>
 <div class="app">
   <header>
@@ -72,15 +107,24 @@ header{background:#1e1b4b;color:white;padding:20px 18px 70px;border-radius:0 0 2
     <div style="color:#888;font-size:13px">Ingresos: <b id="ingresos" style="color:green">MX$ 0</b> &nbsp; Gastos: <b id="gastos" style="color:red">MX$ 0</b></div>
     <div class="btns">
       <button class="enviar" onclick="mover('Enviar dinero', -500)">↗ Enviar</button>
-      <button class="agregar" onclick="mover('Ingreso - Pago Level Up', 17500)">+ Agregar dinero</button>
+      <button class="agregar" onclick="abrirAgregar()">+ Agregar dinero</button>
     </div>
   </div>
 
   <div class="section">
     <h3>Mis tarjetas</h3>
-    <div class="tarjeta"><div :f
-    <button class="add-card" onclick="agregarTarjeta()">+ Agregar tarjeta</button>
     <div id="listaTarjetas"></div>
+    <button class="add-card" onclick="abrirForm()">+ Agregar tarjeta</button>
+    <div class="form-card" id="formTarjeta">
+      <h4 style="margin-bottom:10px">Llena tus datos 💳</h4>
+      <input id="f-titular" placeholder="Nombre del titular (ej: ISAI)">
+      <input id="f-num" placeholder="Últimos 4 dígitos (ej: 4242)" maxlength="4">
+      <select id="f-tipo"><option>DEBITO</option><option>CREDITO</option><option>AHORRO</option></select>
+      <select id="f-color"><option value="morado">Morado</option><option value="azul">Azul</option><option value="rosa">Rosa</option><option value="verde">Verde</option><option value="negro">Negro</option><option value="dorado">Dorado</option></select>
+      <input id="f-vence" placeholder="Vencimiento (ej: 12/29)">
+      <button onclick="guardarTarjeta()" style="background:#1e1b4b;color:white">Crear mi tarjeta</button>
+      <button onclick="cerrarForm()" style="background:#eee;color:#333;margin-top:6px">Cancelar</button>
+    </div>
   </div>
 
   <div class="section">
@@ -91,10 +135,27 @@ header{background:#1e1b4b;color:white;padding:20px 18px 70px;border-radius:0 0 2
 
 <div class="humi" onclick="abrirJuego()"><img src="https://i.ibb.co/4wVKJkSC/947b8a72-8dfb-495a-b9b1-0fcbcd9d118e.jpg"></div>
 
+<div class="modal" id="modalAgregar">
+  <div class="box">
+    <h3>Agregar dinero 💰</h3>
+    <p style="font-size:13px;color:#666;margin:6px 0">Escribe la cantidad que quieres agregar</p>
+    <input id="cantidad" type="number" placeholder="Cantidad ej: 750">
+    <input id="concepto" type="text" placeholder="Concepto ej: Ahorro, Pago Level Up">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center">
+      <button onclick="ponerCantidad(100)" style="width:auto;padding:8px 12px;background:#ede9fe;color:#5b21b6">\$100</button>
+      <button onclick="ponerCantidad(500)" style="width:auto;padding:8px 12px;background:#ede9fe;color:#5b21b6">\$500</button>
+      <button onclick="ponerCantidad(1000)" style="width:auto;padding:8px 12px;background:#ede9fe;color:#5b21b6">\$1,000</button>
+      <button onclick="ponerCantidad(17500)" style="width:auto;padding:8px 12px;background:#ede9fe;color:#5b21b6">\$17,500</button>
+    </div>
+    <button onclick="confirmarAgregar()">Agregar a mi saldo</button>
+    <button onclick="cerrarAgregar()" style="background:#eee;color:#333">Cancelar</button>
+  </div>
+</div>
+
 <div class="modal" id="modalJuego">
   <div class="box">
     <h3>Colibrí Runner 🕊️</h3>
-    <p style="font-size:13px;color:#666">Pica en el juego o dale ESPACIO para volar. Esquiva las flores 🌸</p>
+    <p style="font-size:13px;color:#666">Pica en el juego o dale ESPACIO para volar. Esquiva flores 🌸 cactus 🌵 piedras 🪨 y mariposas 🦋</p>
     <canvas id="gameCanvas" width="340" height="220"></canvas>
     <p id="puntos" style="margin-top:8px;font-weight:700">Puntos: 0</p>
     <button onclick="iniciarJuego()">▶ Iniciar / Reiniciar</button>
@@ -105,7 +166,16 @@ header{background:#1e1b4b;color:white;padding:20px 18px 70px;border-radius:0 0 2
 <div class="chat-btn" onclick="toggleChat()"><img src="https://i.ibb.co/4wVKJkSC/947b8a72-8dfb-495a-b9b1-0fcbcd9d118e.jpg"></div>
 <div class="chat-box" id="chatBox">
   <div class="chat-head"><span style="display:flex;align-items:center;gap:8px"><img src="https://i.ibb.co/4wVKJkSC/947b8a72-8dfb-495a-b9b1-0fcbcd9d118e.jpg"> Colibrí Asistente</span><span onclick="toggleChat()" style="cursor:pointer">✕</span></div>
-  <div class="chat-body" id="chatBody"><div class="msg">¡Hola Isai! Soy tu Colibrí 🤖 ¿En qué te ayudo?</div></div>
+  <div class="chat-body" id="chatBody"><div class="msg">¡Hola Isai! Soy tu Colibrí 🤖 Puedo ayudarte con saldo, tarjetas, movimientos, enviar, agregar dinero o el juego.</div></div>
+  <div class="quick">
+    <button onclick="preguntar('saldo')">💰 Saldo</button>
+    <button onclick="preguntar('tarjetas')">💳 Tarjetas</button>
+    <button onclick="preguntar('movimientos')">⇅ Movimientos</button>
+    <button onclick="preguntar('ahorrar')">🐷 Ahorrar</button>
+    <button onclick="preguntar('meta 2000')">🎯 Meta</button>
+    <button onclick="preguntar('deudas')">⚠️ Deudas</button>
+    <button onclick="preguntar('juego')">🕊️ Juego</button>
+  </div>
   <div class="chat-input">
     <input id="chatInput" placeholder="Escribe..." onkeydown="if(event.key==='Enter') enviarChat()">
     <button onclick="enviarChat()">➤</button>
@@ -121,6 +191,46 @@ header{background:#1e1b4b;color:white;padding:20px 18px 70px;border-radius:0 0 2
 
 <script>
 let saldo=0, ing=0, gas=0, movs=[];
+let tarjetas=[];
+const colores={morado:'linear-gradient(135deg,#312e81,#7c3aed)',azul:'linear-gradient(135deg,#0f172a,#2563eb)',rosa:'linear-gradient(135deg,#831843,#ec4899)',verde:'linear-gradient(135deg,#064e3b,#10b981)',negro:'linear-gradient(135deg,#111827,#374151)',dorado:'linear-gradient(135deg,#78350f,#f59e0b)'};
+
+function toggleAccesible(){
+  document.body.classList.toggle('accesible');
+  const activo=document.body.classList.contains('accesible');
+  mostrarToast(activo ? 'Modo Accesible ACTIVADO 👁️ Letras grandes' : 'Modo Accesible desactivado');
+  if(activo && 'speechSynthesis' in window){
+    const u=new SpeechSynthesisUtterance('Modo accesible activado. Letras más grandes y contraste alto.');
+    u.lang='es-MX'; speechSynthesis.speak(u);
+  }
+}
+function renderTarjetas(){
+  const l=document.getElementById('listaTarjetas');
+  if(tarjetas.length===0){l.innerHTML='<div class="empty">No tienes tarjetas todavía<br><small>Pica + Agregar tarjeta y llena tus datos</small></div>'; return;}
+  l.innerHTML=tarjetas.map((t,i)=>`
+  <div class="tarjeta" style="background:${colores[t.color]}">
+    <button class="gear" onclick="togglePanel(${i})">⚙️</button>
+    <div style="display:flex;justify-content:space-between;padding-right:36px"><b>${t.banco}</b><span>${t.tipo}</span></div>
+    <div class="num">•••• ${t.num}</div>
+    <div style="display:flex;justify-content:space-between"><span>${t.titular}</span><span>${t.vence}</span></div>
+    <div class="panel" id="panel-${i}">
+      <small>Personalizar tarjeta</small>
+      <select onchange="cambiarColor(${i},this.value)"><option value="morado">Morado</option><option value="azul">Azul</option><option value="rosa">Rosa</option><option value="verde">Verde</option><option value="negro">Negro</option><option value="dorado">Dorado</option></select>
+      <input value="${t.titular}" onchange="cambiarTitular(${i},this.value)">
+      <input value="${t.num}" maxlength="4" onchange="cambiarNum(${i},this.value)">
+      <button onclick="togglePanel(${i})">Listo</button>
+    </div>
+  </div>`).join('');
+}
+function togglePanel(i){document.getElementById('panel-'+i).classList.toggle('open')}
+function cambiarColor(i,v){tarjetas[i].color=v; renderTarjetas(); togglePanel(i)}
+function cambiarTitular(i,v){tarjetas[i].titular=v.toUpperCase(); renderTarjetas(); togglePanel(i)}
+function cambiarNum(i,v){tarjetas[i].num=v; renderTarjetas(); togglePanel(i)}
+function abrirForm(){document.getElementById('formTarjeta').style.display='block'; document.getElementById('formTarjeta').scrollIntoView({behavior:'smooth'})}
+function cerrarForm(){document.getElementById('formTarjeta').style.display='none'}
+function guardarTarjeta(){
+  tarjetas.push({banco:'BankFree', tipo:document.getElementById('f-tipo').value, num:document.getElementById('f-num').value.trim()||'0000', titular:(document.getElementById('f-titular').value.trim()||'ISAI').toUpperCase(), vence:document.getElementById('f-vence').value.trim()||'12/29', color:document.getElementById('f-color').value});
+  cerrarForm(); renderTarjetas(); mostrarToast('Tarjeta creada');
+}
 function fmt(n){return 'MX$ '+n.toLocaleString('es-MX')}
 function actualizar(){
   document.getElementById('saldo').innerText=fmt(saldo);
@@ -131,28 +241,75 @@ function actualizar(){
   l.innerHTML=movs.map(m=>`<div class="mov"><div><b>${m.nombre}</b><br><small style="color:#888">${m.fecha}</small></div><b style="color:${m.valor>0?'green':'red'}">${m.valor>0?'+':'-'} ${fmt(Math.abs(m.valor))}</b></div>`).join('');
 }
 function mover(n,v){saldo+=v; if(v>0)ing+=v; else gas+=Math.abs(v); movs.unshift({nombre:n,valor:v,fecha:'Hoy'}); actualizar(); mostrarToast(n+' listo')}
-function agregarTarjeta(){const d=document.createElement('div');d.className='tarjeta';d.style.marginTop='12px';d.innerHTML=`<div style="display:flex;justify-content:space-between"><b>BankFree</b><span>DEBITO</span></div><div class="num">•••• ${Math.floor(1000+Math.random()*9000)}</div><div style="display:flex;justify-content:space-between"><span>ISAI</span><span>12/29</span></div>`;document.getElementById('listaTarjetas').appendChild(d);mostrarToast('Tarjeta agregada')}
-function mostrarToast(t){const e=document.getElementById('toast');e.innerText=t;e.style.display='block';setTimeout(()=>e.style.display='none',2000)}
+function abrirAgregar(){document.getElementById('modalAgregar').classList.add('open')}
+function cerrarAgregar(){document.getElementById('modalAgregar').classList.remove('open')}
+function ponerCantidad(n){document.getElementById('cantidad').value=n}
+function confirmarAgregar(){
+  const cant=parseFloat(document.getElementById('cantidad').value);
+  const conc=document.getElementById('concepto').value.trim()||'Ingreso';
+  if(!cant||cant<=0){mostrarToast('Escribe una cantidad válida');return;}
+  mover(conc,cant);
+  document.getElementById('cantidad').value='';
+  document.getElementById('concepto').value='';
+  cerrarAgregar();
+}
+function mostrarToast(t){const e=document.getElementById('toast');e.innerText=t;e.style.display='block';setTimeout(()=>e.style.display='none',2500)}
 function toggleChat(){document.getElementById('chatBox').classList.toggle('open')}
+function preguntar(txt){document.getElementById('chatInput').value=txt; enviarChat()}
+function responder(q){
+  q=q.toLowerCase();
+  const tarjetaTxt = tarjetas.length ? tarjetas.map(t=>`${t.tipo} •••• ${t.num}`).join(' | ') : 'ninguna';
+  if(q.includes('hola')||q.includes('buenas')) return '¡Hola Isai! 👋 Soy tu asesor financiero digital de BankFree. Puedo ayudarte con tu saldo, tarjetas, movimientos, ahorro, deudas, presupuesto o a agregar/enviar dinero. ¿Por dónde empezamos?';
+  if(q.includes('quien eres')||q.includes('que eres')||q.includes('tu nombre')) return 'Soy el Colibrí Asistente 🤖, un chatbot de asesoría económica digital. No soy un banco real, te ayudo a organizar tu dinero dentro de esta app: saldo, tarjetas, movimientos y hábitos financieros.';
+  if(q.includes('gracias')) return '¡De nada! 😊 Recuerda: el primer paso para cuidar tu dinero es saber en qué se va. ¿Quieres que revisemos tus movimientos?';
+  if(q.includes('adios')||q.includes('bye')) return '¡Nos vemos! Cuida tu dinero 💰 Si necesitas algo, aquí estaré.';
+  if(q.includes('accesible')||q.includes('vista')||q.includes('ciego')||q.includes('letras grandes')) return 'Pica el botón amarillo 👁️ Accesible arriba a la derecha. Agranda las letras, pone contraste alto y te lee en voz alta. Pícalo otra vez para quitarlo.';
+  if(q.includes('saldo')) return `Tu estado actual: Saldo ${fmt(saldo)} | Ingresos ${fmt(ing)} | Gastos ${fmt(gas)}. ${saldo<0?'⚠️ Ojo, tu saldo está en negativo, revisa tus gastos.': saldo<500?'Tu saldo está bajo, considera agregar dinero o reducir gastos esta semana.':'Vas bien, mantén ese control.'}`;
+  if(q.includes('ingreso')||q.includes('gane')||q.includes('ganancia')) return `Has registrado ${fmt(ing)} de ingresos. Un buen consejo: separa primero tu ahorro (20%), luego gastos fijos (50%) y gastos personales (30%). ¿Quieres agregar un ingreso? Pica "+ Agregar dinero".`;
+  if(q.includes('gasto')||q.includes('gaste')||q.includes('gastos')) return `Llevas ${fmt(gas)} en gastos. ${gas>ing && ing>0 ? '⚠️ Estás gastando más de lo que ingresa, eso genera deuda. Revisa tus movimientos abajo.' : 'Sigue registrando todo, lo que no se mide no se controla.'} ¿Quieres que te diga tu último gasto?`;
+  if(q.includes('balance')||q.includes('resumen')||q.includes('como voy')) return `Resumen rápido: Entró ${fmt(ing)}, salió ${fmt(gas)}, te quedan ${fmt(saldo)}. ${ing>0 ? `Tu tasa de ahorro es ${Math.round((saldo/ing)*100)}%. Meta ideal: 20%.` : 'Aún no registras ingresos, agrega dinero para que pueda calcular tu balance.'}`;
+  if(q.includes('tarjeta')) return tarjetas.length ? `Tienes ${tarjetas.length} tarjeta(s): ${tarjetaTxt}. Puedes personalizarlas con el engranaje ⚙️ (color, nombre, últimos dígitos). Débito = usas tu dinero, Crédito = usas dinero prestado.` : 'No tienes tarjetas todavía 💳 Pica "+ Agregar tarjeta", llena tu nombre, 4 dígitos, tipo y color. Tip: no compartas tu NIP ni números completos.';
+  if(q.includes('debito')||q.includes('débito')) return 'Tarjeta de DÉBITO: el dinero sale directo de tu saldo. Si no tienes saldo, no pasa la compra. Es ideal para controlar gastos diarios.';
+  if(q.includes('credito')||q.includes('crédito')) return 'Tarjeta de CRÉDITO: es dinero prestado. Si no pagas a tiempo, pagas intereses. Úsala solo si pagas todo a fin de mes. ¿Tienes una de crédito en la app?';
+  if(q.includes('nip')||q.includes('contraseña')||q.includes('clave')) return '🔒 Por seguridad, NUNCA compartas tu NIP, contraseña o código de verificación con nadie, ni conmigo. Un banco real nunca te lo pedirá por chat.';
+  if(q.includes('robaron')||q.includes('perdi')||q.includes('clonaron')) return '🚨 Si pierdes o te roban una tarjeta: 1) Bloquéala desde tu banco, 2) Revisa movimientos raros, 3) Reporta. En esta app de práctica, elimina y crea una nueva.';
+  if(q.includes('movimiento')) return movs.length ? `Tienes ${movs.length} movimiento(s). El último fue: ${movs[0].nombre} por ${fmt(Math.abs(movs[0].valor))} ${movs[0].valor>0?'a favor':'en contra'}. Baja en la app para ver todo.` : 'Todavía no tienes movimientos. Agrega dinero o envía algo y aparecerán aquí.';
+  if(q.includes('ultimo')||q.includes('último')) return movs.length ? `Tu último movimiento: ${movs[0].nombre} - ${fmt(Math.abs(movs[0].valor))} - Hoy.` : 'No hay movimientos aún.';
+  if(q.includes('enviar')||q.includes('transferir')||q.includes('pagar a alguien')) return 'Para enviar, pica el botón "↗ Enviar" arriba. En esta versión se descuentan MX$ 500 de prueba. En un banco real siempre verifica nombre y monto antes de confirmar.';
+  if(q.includes('agregar')||q.includes('depositar')||q.includes('meter dinero')) return 'Pica "+ Agregar dinero" y escribe la cantidad que quieras + el concepto (ej: Pago, Ahorro). Se sumará a tu saldo al instante 💰';
+  if(q.includes('cuanto puedo enviar')||q.includes('me alcanza')) return saldo>=500 ? `Con tu saldo de ${fmt(saldo)} sí puedes enviar MX$ 500 y te quedarían ${fmt(saldo-500)}.` : `Con ${fmt(saldo)} no te alcanza para enviar MX$ 500. Agrega dinero primero.`;
+  if(q.includes('ahorrar')||q.includes('ahorro')) return '💡 Regla 50/30/20: 50% gastos fijos (renta, comida, transporte), 30% gustos, 20% AHORRO. Empieza con $50 al día si no puedes más. ¿Quieres que te ayude a crear una meta? Dime: "meta 1000"';
+  if(q.includes('meta')) {
+    const num = q.match(/\d+/);
+    if(num) return `¡Buena meta! Para llegar a ${fmt(parseInt(num[0]))} en 30 días, necesitas ahorrar ${fmt(Math.ceil(parseInt(num[0])/30))} al día. En 15 días: ${fmt(Math.ceil(parseInt(num[0])/15))} al día. ¿Empezamos?`;
+    return 'Dime tu meta así: "meta 2000" y te calculo cuánto necesitas por día 📈';
+  }
+  if(q.includes('presupuesto')) return 'Un presupuesto simple: 1) Anota todo lo que entra, 2) Anota gastos fijos, 3) Lo que sobra es para gustos + ahorro. Si gastos > ingresos, hay que recortar gustos primero, no comida.';
+  if(q.includes('gastando mucho')||q.includes('no me alcanza')||q.includes('pobre')) return 'No te preocupes, pasa mucho. Haz esto hoy: 1) Revisa tus movimientos y marca 3 gastos que puedes bajar, 2) No compres por impulso, espera 24h, 3) Cocina 1 día más esta semana. Pequeños cambios = mucho dinero al mes.';
+  if(q.includes('deuda')||q.includes('debo')||q.includes('prestamo')||q.includes('préstamo')) return '⚠️ Deudas: ataca primero la de INTERÉS MÁS ALTO (tarjeta de crédito). Paga el mínimo de las demás y extra a la más cara. Eso se llama método avalancha y ahorra más dinero. No pidas otro préstamo para pagar uno.';
+  if(q.includes('interes')||q.includes('interés')) return 'Interés = lo que pagas extra por pedir prestado. Ejemplo: si pides $1,000 al 30% anual y tardas 1 año, pagas $300 extra. Por eso pagar a tiempo en crédito es clave.';
+  if(q.includes('inversion')||q.includes('inversión')||q.includes('invertir')||q.includes('ganar mas')||q.includes('ganar más')) return 'Invertir no es apostar. Primero: 1) Paga deudas caras, 2) Ten un colchón de 1 mes de gastos, 3) Luego invierte poco y aprende. Nunca inviertas dinero que necesitas mañana. ¿Quieres que te explique ahorro vs inversión?';
+  if(q.includes('emergencia')||q.includes('colchon')||q.includes('colchón')) return 'Fondo de emergencia = dinero solo para imprevistos (se te rompe el cel, te quedas sin jale). Meta inicial: $1,000. Luego 1 mes de gastos. Guárdalo separado de tu gasto diario.';
+  if(q.includes('consejo')||q.includes('tip')||q.includes('recomendacion')||q.includes('recomendación')) {
+    const consejos=['Paga primero tu ahorro, no lo que sobra. Si sobra, nunca ahorras.','Anota cada gasto 7 días, te vas a sorprender.','Deja de usar crédito para gustos, úsalo solo para planear.','Automatiza: en cuanto te entre dinero, aparta 10%.','Compara precios antes de comprar, 5 min te ahorran 20%.'];
+    return '💡 Consejo financiero: '+consejos[Math.floor(Math.random()*consejos.length)];
+  }
+  if(q.includes('juego')||q.includes('colibri')||q.includes('colibrí')||q.includes('runner')) return 'Pica el colibrí 🕊️ para abrir Colibrí Runner. Pica en el juego o dale ESPACIO para volar y esquivar flores 🌸, cactus 🌵, piedras 🪨 y mariposas 🦋 Ya no da premio, solo puntos.';
+  if(q.includes('ayuda')||q.includes('que puedes')||q.includes('opciones')||q.includes('menu')||q.includes('menú')) return 'Puedo ayudarte con: saldo, balance, tarjetas, movimientos, enviar, agregar dinero, ahorrar, meta (ej: meta 1000), presupuesto, deudas, interés, inversión, consejos, juego, accesible. Prueba escribir "meta 2000" 📋';
+  if(q.includes('no entiendo')||q.includes('no se')) return 'Sin problema 😊 Dime qué quieres: ¿ver tu saldo, crear una tarjeta, ahorrar para algo, o agregar dinero? Te guío paso a paso.';
+  return 'Entiendo 🤔 Puedo ayudarte mejor si me dices: saldo, tarjetas, movimientos, ahorrar, meta 1000, deudas, presupuesto, enviar o agregar dinero. ¿Cuál quieres?';
+}
 function enviarChat(){
   const inp=document.getElementById('chatInput'), body=document.getElementById('chatBody');
   if(!inp.value.trim())return;
-  body.innerHTML+=`<div class="msg user">${inp.value}</div>`;
-  let q=inp.value.toLowerCase(), r='Tu saldo actual es '+fmt(saldo);
-  if(q.includes('tarjeta')) r='Tienes tu tarjeta BankFree •••• 4242.';
-  if(q.includes('movimiento')) r=movs.length? 'Tienes '+movs.length+' movimientos.' : 'Todavía no tienes movimientos.';
-  if(q.includes('hola')) r='¡Hola Isai! 👋';
-  inp.value='';
-  setTimeout(()=>{body.innerHTML+=`<div class="msg">${r}</div>`; body.scrollTop=body.scrollHeight;},500);
-  body.scrollTop=body.scrollHeight;
+  const texto=inp.value;
+  body.innerHTML+=`<div class="msg user">${texto}</div>`;
+  inp.value=''; body.scrollTop=body.scrollHeight;
+  setTimeout(()=>{body.innerHTML+=`<div class="msg">${responder(texto)}</div>`; body.scrollTop=body.scrollHeight;},500);
 }
-
-/* JUEGO COLIBRÍ RUNNER */
 const canvas=document.getElementById('gameCanvas'), ctx=canvas.getContext('2d');
 const logo=new Image(); logo.src='https://i.ibb.co/4wVKJkSC/947b8a72-8dfb-495a-b9b1-0fcbcd9d118e.jpg';
-let jugando=false, puntos=0, frame=0;
-let pajaro={x:50,y:100,vy:0,w:44,h:44};
-let obstaculos=[];
+let jugando=false, puntos=0, frame=0, pajaro={x:50,y:100,vy:0,w:44,h:44}, obstaculos=[];
 function abrirJuego(){document.getElementById('modalJuego').classList.add('open'); dibujarBase();}
 function cerrarJuego(){document.getElementById('modalJuego').classList.remove('open'); jugando=false;}
 function dibujarBase(){ctx.clearRect(0,0,340,220); ctx.fillStyle='#fff'; ctx.font='16px Arial'; ctx.fillText('Pica Iniciar para jugar',90,110); if(logo.complete) ctx.drawImage(logo,50,90,44,44);}
@@ -162,35 +319,36 @@ canvas.addEventListener('click',saltar);
 document.addEventListener('keydown',e=>{if(e.code==='Space' && document.getElementById('modalJuego').classList.contains('open')){e.preventDefault(); saltar();}});
 function loop(){
   if(!jugando) return;
-  frame++;
-  ctx.clearRect(0,0,340,220);
-  // suelo
+  frame++; ctx.clearRect(0,0,340,220);
   ctx.fillStyle='#ddd6fe'; ctx.fillRect(0,200,340,20);
-  // colibrí con gravedad
+  ctx.font='18px Arial'; ctx.fillText('☁️', 280 - (frame*0.5 % 340), 30); ctx.fillText('☁️', 140 - (frame*0.3 % 340), 50);
   pajaro.vy+=0.5; pajaro.y+=pajaro.vy;
   if(pajaro.y>180){pajaro.y=180; pajaro.vy=0;}
   if(pajaro.y<0){pajaro.y=0; pajaro.vy=0;}
   if(logo.complete) ctx.drawImage(logo,pajaro.x,pajaro.y,44,44);
-  // crear obstáculos
-  if(frame%90===0) obstaculos.push({x:340,y:160,w:28,h:40});
-  // mover obstáculos
+  const velocidad = 4 + Math.floor(puntos/5);
+  if(frame % 55 === 0){
+    const tipo = Math.floor(Math.random()*4);
+    obstaculos.push({x:340, y:160, w:28, h:40, tipo:tipo});
+    if(Math.random() < 0.3) obstaculos.push({x:380, y:160, w:28, h:40, tipo:Math.floor(Math.random()*4)});
+    if(Math.random() < 0.2) obstaculos.push({x:340, y:40, w:28, h:50, tipo:3});
+  }
   obstaculos.forEach(o=>{
-    o.x-=4;
-    ctx.font='30px Arial'; ctx.fillText('🌸',o.x,o.y+30);
-    // colisión
+    o.x -= velocidad;
+    ctx.font='30px Arial';
+    if(o.tipo===0) ctx.fillText('🌸', o.x, o.y+30);
+    if(o.tipo===1) ctx.fillText('🌵', o.x, o.y+30);
+    if(o.tipo===2) ctx.fillText('🪨', o.x, o.y+30);
+    if(o.tipo===3) ctx.fillText('🦋', o.x, o.y+30);
     if(pajaro.x < o.x+o.w && pajaro.x+40 > o.x && pajaro.y < o.y+o.h && pajaro.y+40 > o.y){
-      jugando=false;
-      ctx.fillStyle='red'; ctx.font='bold 20px Arial'; ctx.fillText('¡Game Over!',110,100);
-      if(puntos>=3) mover('Premio Colibrí Runner', puntos*10);
-      return;
+      jugando=false; ctx.fillStyle='red'; ctx.font='bold 20px Arial'; ctx.fillText('¡Game Over!',110,100); return;
     }
   });
   obstaculos=obstaculos.filter(o=>o.x>-40);
-  // puntos
   if(frame%60===0){puntos++; document.getElementById('puntos').innerText='Puntos: '+puntos;}
   requestAnimationFrame(loop);
 }
-actualizar();
+renderTarjetas(); actualizar();
 </script>
 </body>
 </html>
